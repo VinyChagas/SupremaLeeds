@@ -1,14 +1,11 @@
 import { useEffect, useState } from 'react';
 import Login from './pages/Login';
-import Modules from './pages/Modules';
-import LeadsCollector from './pages/LeadsCollector';
+import Modules, { type AppView } from './pages/Modules';
 import supabase from './utils/supabase';
-
-type Page = 'modules' | 'leads';
 
 export default function App() {
   const [token] = useState(localStorage.getItem('token'));
-  const [page, setPage] = useState<Page>('modules');
+  const [view, setView] = useState<AppView>('dashboard');
   const [todos, setTodos] = useState<any[]>([]);
 
   if (!token) return <Login onLoggedIn={() => window.location.reload()} />;
@@ -28,11 +25,9 @@ export default function App() {
     getTodos();
   }, []);
 
-  const content = page === 'modules' ? <Modules onOpenLeads={() => setPage('leads')} /> : <LeadsCollector />;
-
   return (
     <>
-      {content}
+      <Modules currentView={view} onNavigate={setView} />
       {todos.length > 0 && (
         <div>
           {todos.map((todo) => (
