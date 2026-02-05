@@ -27,6 +27,8 @@ import type { GenerateLeadsResponse } from '../api/leadsApi';
 
 export type AppView = 'dashboard' | 'leads' | 'results' | 'settings' | 'catalog';
 
+const DARK_MODE_KEY = 'suprema:darkMode';
+
 type ServerStatus = 'online' | 'offline';
 
 type MenuItem = {
@@ -177,6 +179,7 @@ export default function Modules({ currentView, onNavigate }: ModulesProps) {
   const [range, setRange] = useState<TimeRangeKey>('7d');
   const [activities, setActivities] = useState<ActivityItem[]>([]);
   const [lastResult, setLastResult] = useState<GenerateLeadsResponse | null>(null);
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem(DARK_MODE_KEY) === 'true');
   const {
     summaries,
     timeseries,
@@ -335,6 +338,11 @@ export default function Modules({ currentView, onNavigate }: ModulesProps) {
     setActivities((prev) => mergeActivities(prev, recentRuns));
   }, [recentRuns]);
 
+  useEffect(() => {
+    document.documentElement.classList.toggle('theme-dark', darkMode);
+    localStorage.setItem(DARK_MODE_KEY, String(darkMode));
+  }, [darkMode]);
+
   const topTypesMax = Math.max(1, ...topTypes.map((item) => item.count));
   const topTypesChart = topTypes.map((item, index) => ({
     name: getTypeLabel(item.type),
@@ -397,6 +405,15 @@ export default function Modules({ currentView, onNavigate }: ModulesProps) {
           </div>
 
           <div className="modules-dashboard__header-actions">
+            <button
+              type="button"
+              className={`modules-dashboard__theme-toggle ${darkMode ? 'is-active' : ''}`}
+              aria-pressed={darkMode}
+              onClick={() => setDarkMode((prev) => !prev)}
+            >
+              <span className="modules-dashboard__theme-dot" />
+              {darkMode ? 'Modo Claro' : 'Modo Noturno'}
+            </button>
             <div className={`modules-dashboard__status-badge ${serverStatus === 'online' ? 'is-online' : 'is-offline'}`}>
               <span className="modules-dashboard__status-indicator" />
               {serverStatus === 'online' ? 'Servidor Online' : 'Servidor Offline'}

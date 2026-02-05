@@ -26,6 +26,7 @@ $suprema-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
   background: var(--suprema-bg);
   color: var(--suprema-text);
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  transition: background 0.35s ease, color 0.35s ease;
 
   &__svg-icon {
     width: 20px;
@@ -38,7 +39,7 @@ $suprema-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     background: var(--suprema-card-bg);
     border-right: 1px solid var(--suprema-border);
     box-shadow: 4px 0 16px rgba(15, 23, 42, 0.04);
-    transition: width 0.3s ease;
+    transition: width 0.3s ease, background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     z-index: 2;
 
     &--collapsed {
@@ -134,7 +135,7 @@ $suprema-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     display: grid;
     place-items: center;
     color: var(--suprema-muted);
-    transition: all 0.2s ease;
+    transition: all 0.2s ease, background 0.35s ease, color 0.35s ease;
 
     &.is-active {
       background: rgba(37, 99, 235, 0.18);
@@ -165,7 +166,7 @@ $suprema-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.2s ease, background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
 
     &:hover {
       background: #fff;
@@ -192,6 +193,7 @@ $suprema-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     top: 0;
     z-index: 1;
     box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+    transition: background 0.35s ease, box-shadow 0.35s ease;
   }
 
   &__header-brand {
@@ -237,6 +239,39 @@ $suprema-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     gap: 20px;
   }
 
+  &__theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.35s ease, border-color 0.35s ease, transform 0.2s ease, color 0.35s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    &.is-active {
+      border-color: rgba(99, 102, 241, 0.6);
+      background: rgba(99, 102, 241, 0.35);
+    }
+  }
+
+  &__theme-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    box-shadow: 0 0 8px rgba(226, 232, 240, 0.7);
+  }
+
   &__range {
     display: inline-flex;
     align-items: center;
@@ -245,6 +280,7 @@ $suprema-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: background 0.35s ease, border-color 0.35s ease;
   }
 
   &__range-btn {
@@ -256,7 +292,7 @@ $suprema-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     padding: 6px 12px;
     border-radius: 999px;
     cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
+    transition: background 0.35s ease, color 0.35s ease;
 
     &.is-active {
       background: #fff;
@@ -283,6 +319,7 @@ $suprema-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     background: rgba(255, 255, 255, 0.12);
     font-size: 0.85rem;
     font-weight: 500;
+    transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
 
     &.is-online .modules-dashboard__status-indicator {
       background: #22c55e;
@@ -316,6 +353,7 @@ $suprema-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     place-items: center;
     font-weight: 600;
     box-shadow: 0 10px 20px rgba(15, 23, 42, 0.15);
+    transition: background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
   }
 
   &__user-text {
@@ -962,6 +1000,7 @@ $suprema-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
   background: #fff;
   border-radius: 24px;
   box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .modules-dashboard__view--results .results-panel {
@@ -974,6 +1013,7 @@ $suprema-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
   border-radius: 20px;
   box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
   margin-bottom: 20px;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .results-expiration {
@@ -999,6 +1039,7 @@ $suprema-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
   display: flex;
   flex-direction: column;
   gap: 18px;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .settings-form {
@@ -1075,6 +1116,7 @@ $suprema-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
   display: flex;
   flex-direction: column;
   gap: 20px;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .catalog-filters {
@@ -1096,6 +1138,98 @@ $suprema-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
   padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid #e2e8f0;
+}
+
+.theme-dark {
+  --suprema-bg: #111827;
+  --suprema-text: #e2e8f0;
+  --suprema-muted: #b1c1d6;
+  --suprema-border: #2a3752;
+  --suprema-card-bg: #162238;
+  --suprema-shadow: 0 12px 28px rgba(2, 6, 23, 0.35);
+  --suprema-blue: #3b82f6;
+  --suprema-blue-light: #60a5fa;
+}
+
+.theme-dark .modules-dashboard__sidebar {
+  background: var(--suprema-card-bg);
+  border-right-color: var(--suprema-border);
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.35);
+}
+
+.theme-dark .modules-dashboard__menu-icon {
+  background: rgba(23, 34, 58, 0.85);
+  color: var(--suprema-muted);
+}
+
+.theme-dark .modules-dashboard__collapse-btn {
+  background: rgba(23, 34, 58, 0.85);
+  color: var(--suprema-muted);
+  border-color: var(--suprema-border);
+}
+
+.theme-dark .modules-dashboard__collapse-btn:hover {
+  background: rgba(30, 45, 74, 0.95);
+  box-shadow: 0 10px 18px rgba(2, 6, 23, 0.35);
+}
+
+.theme-dark .modules-dashboard__range {
+  background: rgba(23, 34, 58, 0.55);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.theme-dark .modules-dashboard__range-btn {
+  color: rgba(226, 232, 240, 0.9);
+}
+
+.theme-dark .modules-dashboard__range-btn.is-active {
+  background: rgba(226, 232, 240, 0.18);
+  color: #e2e8f0;
+}
+
+.theme-dark .modules-dashboard__status-badge {
+  background: rgba(23, 34, 58, 0.55);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.theme-dark .modules-dashboard__status-indicator {
+  box-shadow: 0 0 0 4px rgba(23, 34, 58, 0.5);
+}
+
+.theme-dark .modules-dashboard__user-avatar {
+  background: rgba(23, 34, 58, 0.9);
+  color: #e2e8f0;
+  box-shadow: 0 10px 20px rgba(2, 6, 23, 0.35);
+}
+
+.theme-dark .modules-dashboard__view--placeholder,
+.theme-dark .modules-dashboard__view--results .results-panel,
+.theme-dark .modules-dashboard__view--settings .settings-card,
+.theme-dark .catalog-panel {
+  background: #162238;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 14px 28px rgba(2, 6, 23, 0.3);
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.theme-dark .settings-form label,
+.theme-dark .settings-card__message {
+  color: #e2e8f0;
+}
+
+.theme-dark .settings-card__note {
+  color: #94a3b8;
+}
+
+.theme-dark .settings-form input,
+.theme-dark .settings-form select,
+.theme-dark .catalog-header__range button,
+.theme-dark .catalog-filters input,
+.theme-dark .catalog-filters select {
+  background: rgba(23, 34, 58, 0.7);
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #e2e8f0;
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
 }
 
 .catalog-filters button {
